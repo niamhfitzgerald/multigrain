@@ -1,0 +1,4 @@
+sigma = identity:           N = 787 
+sigma = diag(4, 2):         N = 1328 
+sigma = diag(0.25, 2):      N = 571 
+EXPECTED: an error that sigma must have a unit diagonal (it is documented as a correlation matrix), or the same N in all three

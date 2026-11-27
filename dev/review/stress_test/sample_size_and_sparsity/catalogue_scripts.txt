@@ -1,0 +1,110 @@
+Every catalogue script (reprex/), run on 27 November 2026 from the root of a fresh copy of each build.
+aeadea9: plan-for-sparsity (25 September 2026). 55343c0: sample-size-pub (18 September 2026).
+'same' means the output equals the output on gsd-build-spending (31ada01). Both branches start from main as it was in
+September, before the group sequential functions, so scripts that need those functions stop with status 1. Many others
+stop because the functions they call had a different form then (for example, alpha had no default in simulate_pvalues()
+and calc_power_pvals() on sample-size-pub). Those scripts were not adapted.
+
+script                 exit exit  output vs 31ada01
+                       aead 5534  aead     5534
+A1                        0    1  same     -
+A2                        0    1  differs  -
+A3                        0    1  differs  -
+A4                        0    1  same     -
+A5                        1    1  -        -
+B1                        0    1  same     -
+B2                        0    1  same     -
+B3_power                  0    1  same     -
+B3_simulators             0    1  same     -
+B4                        0    1  same     -
+B5                        0    1  same     -
+B6                        0    1  same     -
+B7                        0    0  same     differs
+B9                        0    1  same     -
+C1                        1    1  -        -
+C10                       0    1  same     -
+C11                       0    1  same     -
+C12                       0    1  same     -
+C13                       0    1  differs  -
+C14                       0    0  differs  differs
+C15                       0    0  same     differs
+C16                       0    0  same     differs
+C17                       0    1  same     -
+C18                       1    1  -        -
+C19                       0    1  same     -
+C2                        0    0  differs  differs
+C20                       1    1  -        -
+C21                       1    1  -        -
+C22                       0    0  same     same
+C23                       0    1  same     -
+C3                        1    1  -        -
+C4                        1    1  -        -
+C5                        1    1  -        -
+C6                        0    0  differs  differs
+C7                        0    1  same     -
+C8                        1    1  -        -
+C9                        0    1  same     -
+DOC1                      0    1  same     -
+DOC10                     0    0  same     same
+DOC11                     0    0  same     same
+DOC12                     0    0  differs  differs
+DOC13                     1    1  -        -
+DOC14                     0    0  same     same
+DOC15                     0    0  differs  differs
+DOC16                     0    0  differs  differs
+DOC17a                    0    1  same     -
+DOC17b                    0    1  same     -
+DOC17c                    0    0  same     same
+DOC17d                    0    0  same     same
+DOC17f                    0    0  same     same
+DOC17g                    0    0  same     same
+DOC17h                    0    0  same     same
+DOC18                     0    0  same     differs
+DOC19                     0    0  differs  differs
+DOC2                      0    0  differs  same
+DOC4                      0    0  differs  differs
+DOC6                      1    1  -        -
+DOC7                      0    0  differs  differs
+DOC8                      0    0  same     differs
+DOC9                      0    0  differs  differs
+DS1                       1    1  -        -
+DS2                       1    1  -        -
+DS3                       1    1  -        -
+D_ggplot2_optional        0    0  same     differs
+D_global_output           0    1  same     -
+D_graphics_undeclared     0    0  same     same
+D_local_weights           0    0  same     same
+D_plot_rounding           0    0  same     same
+D_power_nominal           1    1  -        -
+ENV01                     0    1  same     -
+ENV02                     0    0  differs  differs
+ENV03_power               0    1  same     -
+ENV03_spending            1    1  -        -
+ENV04                     0    1  same     -
+ENV05                     0    0  same     differs
+ENV08                     0    1  differs  -
+HS1                       1    1  -        -
+HS10                      1    1  -        -
+HS2                       1    1  -        -
+HS3                       1    1  -        -
+HS4                       1    1  -        -
+HS5                       1    1  -        -
+HS6                       1    1  -        -
+HS7                       1    1  -        -
+HS8                       1    1  -        -
+HS9                       1    1  -        -
+MEM1                      1    1  -        -
+MEM3                      0    1  differs  -
+MEM4                      0    0  differs  differs
+SR1                       1    1  -        -
+SR2                       0    0  differs  differs
+ST1                       1    1  -        -
+UT2                       1    1  -        -
+UT3                       1    1  -        -
+UT4                       1    1  -        -
+UT5                       1    1  -        -
+UT6                       1    1  -        -
+
+plan-for-sparsity: 63 of 97 run; 44 give the same output as on 31ada01.
+sample-size-pub:   33 of 97 run; 13 give the same output as on 31ada01.
+A script that differs may still show its error (in other words, or with other numbers); these were not checked one by one.

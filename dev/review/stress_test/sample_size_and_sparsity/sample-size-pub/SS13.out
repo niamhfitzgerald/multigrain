@@ -1,0 +1,2 @@
+generations run: 225 | messages about the unknown settings: 0 
+EXPECTED: an error or warning naming generations_per_blok and max_block as unknown settings

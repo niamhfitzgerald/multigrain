@@ -1,0 +1,2 @@
+r1 + r2 (0 to 2 rejections), target = 1.5: `target` must be a number between 0 and 1, not the number 1.5. 
+EXPECTED: the smallest n with an expected 1.5 rejections, as graph_optimise() accepts the same measure

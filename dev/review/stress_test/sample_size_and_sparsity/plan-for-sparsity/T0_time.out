@@ -1,0 +1,7 @@
+optimise 23.805 s; simplify 12.091 s; ratio of the whole run to one optimisation 1.51 
+List of 5
+ $ gain_reference   : num 3.07
+ $ gain             : num 3.06
+ $ n_edges_reference: int 12
+ $ n_edges          : int 5
+ $ source           : chr "global"

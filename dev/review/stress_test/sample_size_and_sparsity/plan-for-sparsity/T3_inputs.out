@@ -1,0 +1,44 @@
+reference edges: 6 
+baseline, tol 1e-2                           ran: 3 edges, gain 2.2578, source global
+gain_tolerance NA                            error: `gain_tolerance` must be a number, not `NA`.
+gain_tolerance 1.5                           error: `gain_tolerance` must be a number between 0 and 1, not the number 1.5.
+gain_tolerance 1 (give up everything)        ran: 3 edges, gain 2.2578, source local
+pvals with NA                                ran: 3 edges, gain 2.2455, source global
+pvals above 1                                ran: 3 edges, gain 2.2450, source local
+pvals for 4 hypotheses                       error: `pvals` must have one column per hypothesis of `graph_optimal`.
+pvals as a data frame                        error: `pvals` must be a double matrix, not a <data.frame> object.
+alpha = 0                                    error: The reference graph has non-positive trial success on `pvals`; there is nothing to trade.
+alpha = 1                                    ran: 3 edges, gain 3.0000, source local
+global_search = FALSE                        ran: 4 edges, gain 2.2593, source local
+a plain list, not a result                   error: `graph_optimal` must be a multigrain graph optimal object, not a list.
+result saved and reloaded                    ran: 3 edges, gain 2.2578, source local
+simplify a simplified graph                  ran: 3 edges, gain 2.2578, source reference
+no removable edge (transitions fixed)        ran: 6 edges, gain 2.2588, source reference | warning: No removable edges under this constraint; returning the reference graph.
+stored control with a GA mutation            ran: 3 edges, gain 2.2580, source local | warning: The stored control contains global optimisation options that `graph_simplify()` cannot reuse: `mutation`. ℹ Using the simplification mutation and reference-first suggestions instead.
+explicit control with a GA mutation          error: `control` sets reserved global optimisation options: `mutation`. ℹ `graph_simplify()` supplies its own support-changing mutation and reference-first suggestions.
+a gain that is negative for every graph      error: The reference graph has non-positive trial success on `pvals`; there is nothing to trade.
+same session seed, same result               TRUE
+session RNG left as it was                   FALSE
+print() of a result:
+<multigrain_graph_optimal>
+Optimal graph found (given user-defined constraints on graph and computational resources):
+
+Hypothesis weights:
+    H1     H2     H3 
+0.4139 0.4366 0.1495 
+
+Transition matrix:
+   H1 H2 H3
+H1  0  0  1
+H2  1  0  0
+H3  0  1  0
+
+Trial success function:
+r1 + r2 + r3
+
+Value of trial success measure:
+2.2578
+
+Simplified from 6 edges to 3 (free: 6 -> 3)
+Trial success 2.2620 -> 2.2578: loss 0.19% of reference (cap 1.0%)
+EXPECTED: invalid tolerance, p-values, alpha and objects get clear messages; reloaded and nested calls work; reserved options are refused or dropped with a warning

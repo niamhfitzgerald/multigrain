@@ -1,0 +1,16 @@
+# fmt: skip file
+# Run: Rscript T5_gsd_object.R   (needs plan-for-sparsity merged into gsd-build-spending; see merges.txt)
+# T5: graph_simplify() given a group sequential result, on plan-for-sparsity merged into gsd-build-spending (tree 71d78de)
+suppressMessages(library(multigrain)); options(multigrain.verbosity = "silent")
+set.seed(1)
+raw <- simulate_pvalues_gsd(power_nominal = c(0.9, 0.8, 0.7), corr_matrix = diag(3), info_frac = c(0.5, 1), nsim = 3000)
+pv <- transform_pvalues_gsd(raw, spending = gsDesign::sfLDOF, grid_size = 128L)
+gain <- trial_success_gsd(r1 + r2 + r3, K = 2)
+opt <- graph_optimise_gsd(pv, graph_constraint_free(3), gain)
+cat("class of the group sequential result:", paste(class(opt), collapse = ", "), "\n")
+try_it <- function(label, expr) cat(sprintf("%-40s %s\n", label, tryCatch({ r <- force(expr); sprintf("ran: %d -> %d edges, gain %.4f", r$sparsity$n_edges_reference, r$sparsity$n_edges, r$sparsity$gain) },
+  error = function(e) paste("error:", substr(gsub("\\s+", " ", conditionMessage(e)), 1, 200)))))
+try_it("pvals = the transformed spec", graph_simplify(opt, pv, gain_tolerance = 1e-2))
+try_it("pvals = the final-analysis p-values", graph_simplify(opt, raw[, , 2], gain_tolerance = 1e-2))
+try_it("final-analysis p-values, alpha = 0.025", graph_simplify(opt, raw[, , 2], gain_tolerance = 1e-2, alpha = 0.025))
+cat("EXPECTED: graph_simplify() refuses a group sequential result with a message saying it handles fixed-sample graphs only\n")

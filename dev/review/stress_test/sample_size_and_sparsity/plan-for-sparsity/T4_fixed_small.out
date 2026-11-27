@@ -1,0 +1,4 @@
+fixed H1 -> H2 entry: constraint 1e-4 | graph_optimise 1e-04 | graph_simplify 0.001 
+EXPECTED: 1e-4 kept by both (entry B2 covers graph_optimise)
+
+help example: edges 12 -> 5 | loss fraction 0.00188 

@@ -1,0 +1,10 @@
+Test suites, 27 November 2026, testthat::test_dir() on each installed build (NOT_CRAN=true, 2 processes),
+in the set-up of "Running the scripts" in the catalogue README, with gMCPLite 0.1.7 installed for these runs.
+
+plan-for-sparsity (aeadea9): 34 files | 1986 expectations | 0 failed | 3 tests skipped | 15 tests with errors
+sample-size-pub   (55343c0): 37 files | 1357 expectations | 0 failed | 3 tests skipped | 15 tests with errors
+
+The 15 errors on each are all in test-plot_graph_constraint.R (3) and test-plot_graph_optimal.R (12): these branches
+predate skip_if_not_installed() in the plot tests (UT1, fixed on main later), and vdiffr and svglite were not installed.
+Without gMCPLite, 17 more tests error on plan-for-sparsity and 16 on sample-size-pub, for the same reason.
+R CMD check was not run.

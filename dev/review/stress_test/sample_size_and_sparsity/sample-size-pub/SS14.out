@@ -1,0 +1,5 @@
+warnings: 44 
+
+one-dimensional optimization by Nelder-Mead is unreliable: use "Brent" or optimize() directly 
+                                                                                           44 
+EXPECTED: no warnings; a one-parameter search uses optimize() or method = "Brent"

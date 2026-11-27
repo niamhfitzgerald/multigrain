@@ -1,0 +1,21 @@
+Dry-run merges, 27 November 2026 (git merge-tree, then a build of the merged tree where stated).
+
+plan-for-sparsity (aeadea9) into main (8ea260c)
+  Conflicts: NEWS.md and _pkgdown.yml only.
+  Built with the branch's copy of those two files (tree ee18ec2). Test files run, all passing:
+    test-graph_simplify.R 144, test-trial_success.R 135, test-mutation_helpers.R 353, test-optimisation_start.R 76,
+    test-graph_optimal.R 40, test-post_optim_processing.R 166, test-objective_function.R 339 (expectations).
+
+plan-for-sparsity (aeadea9) into gsd-build-spending (31ada01)
+  Conflicts: NEWS.md, _pkgdown.yml, R/graph_optimal.R and tests/testthat/_snaps/graph_optimal.md.
+  The code conflict is in the arguments of graph_optimal(): gsd-build-spending adds stopping_rule and spending,
+  plan-for-sparsity adds alpha and sparsity. Built with all four kept and the branch's copy of the other three files
+  (tree 71d78de). Test files run, all passing:
+    test-graph_simplify.R 144, test-optimisation_gsd.R 79, test-optimisation_gsd_opt.R 115, test-graph_optimal.R 50,
+    test-mutation_helpers.R 353, test-optimisation_start.R 64 (2 skipped) (expectations).
+  The group sequential optimisers call .make_cauchy_mutation_multi() without p_zero, which defaults to 0, so their
+  mutation is unchanged [read]. SP5 was found on this build (plan-for-sparsity/T5_gsd_object.R).
+
+sample-size-pub (55343c0) into main (8ea260c): 27 files conflict, 7 of them under R/ and 1 under src/.
+sample-size-pub (55343c0) into gsd-build-spending (31ada01): 28 files conflict.
+  Neither was built.

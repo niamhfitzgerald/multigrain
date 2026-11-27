@@ -1,0 +1,3 @@
+n_range = c(100.9, 5000.9): N = 157 | recorded n_range: 100, 5000 
+n_range = c(2, 1e10):       missing value where TRUE/FALSE needed 
+EXPECTED: an error that n_range must be whole numbers within the integer range, naming the argument

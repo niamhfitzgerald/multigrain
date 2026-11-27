@@ -1,0 +1,29 @@
+    problem   tol  u_ref simplify_edges simplify_gain search_edges
+ 1:       1 0.001 2.3030              4        2.3015            4
+ 2:       1 0.010 2.3030              3        2.2980            3
+ 3:       1 0.050 2.3030              3        2.2978            3
+ 4:       2 0.001 2.9987              4        2.9985            4
+ 5:       2 0.010 2.9987              3        2.9955            3
+ 6:       2 0.050 2.9987              3        2.9955            3
+ 7:       3 0.001 1.1900              3        1.1901            3
+ 8:       3 0.010 1.1900              3        1.1901            3
+ 9:       3 0.050 1.1900              3        1.1900            3
+10:       4 0.001 2.0147              4        2.0142            4
+11:       4 0.010 2.0147              3        2.0115            3
+12:       4 0.050 2.0147              3        2.0118            3
+    search_gain_at_those_edges simplify_worse
+ 1:                     2.3022          FALSE
+ 2:                     2.2988          FALSE
+ 3:                     2.2988          FALSE
+ 4:                     2.9987          FALSE
+ 5:                     2.9955          FALSE
+ 6:                     2.9955          FALSE
+ 7:                     1.1901          FALSE
+ 8:                     1.1901          FALSE
+ 9:                     1.1901          FALSE
+10:                     2.0152          FALSE
+11:                     2.0122          FALSE
+12:                     2.0122          FALSE
+
+cases where graph_simplify() kept more edges than the search over supports needed: 0 of 12 
+EXPECTED: graph_simplify() reaches the fewest edges that the search over supports finds (the search is itself heuristic within each support)

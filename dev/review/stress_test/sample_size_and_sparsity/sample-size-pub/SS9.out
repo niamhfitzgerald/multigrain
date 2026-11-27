@@ -1,0 +1,4 @@
+effect_size c(0.12, NA): No feasible seed graph at `n = 5000` (best fitness -0.8). ℹ Increase `n_range[2]`, relax `target` / `local_power_target`, or supply a better `start_graph`. 
+alpha = 0:               No feasible seed graph at `n = 5000` (best fitness -0.8). ℹ Increase `n_range[2]`, relax `target` / `local_power_target`, or supply a better `start_graph`. 
+alpha = 1:               N = 2 
+EXPECTED: errors that name the missing effect size and the level, which must lie strictly between 0 and 1

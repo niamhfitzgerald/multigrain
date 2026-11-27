@@ -1,0 +1,24 @@
+baseline (sigma = identity)                    ran, N = 787
+sigma with variances 4 (not a correlation)     ran, N = 1328
+sigma with variances 0.25                      ran, N = 571
+sigma not positive definite                    error: `sigma` has negative eigenvalues (beyond numerical tolerance).
+sigma not symmetric                            error: `sigma` must be symmetric.
+effect_size with NA                            error: No feasible seed graph at `n = 5000` (best fitness -0.8). ℹ Increase `n_range[2]`, relax `target` / `local_power_target`, or supply a better `start_graph`.
+effect_size Inf                                ran, N = 785
+alpha = 0                                      error: No feasible seed graph at `n = 5000` (best fitness -0.8). ℹ Increase `n_range[2]`, relax `target` / `local_power_target`, or supply a better `start_graph`.
+alpha = 1                                      ran, N = 2
+r1 + r2 (range 0 to 2), target 1.5             error: `target` must be a number between 0 and 1, not the number 1.5.
+r1 + r2, target 0.95                           ran, N = 348
+n_range c(100.9, 5000.9)                       ran, N = 157
+n_range c(2, 1e10)                             error: missing value where TRUE/FALSE needed
+n_range c(2, 3) and infeasible at 3            error: No feasible seed graph at `n = 3` (best fitness -0.7802). ℹ Increase `n_range[2]`, relax `target` / `local_power_target`, or supply a better `start_graph`.
+nsim = 1                                       ran, N = 523
+verbose = "silent" (main's spelling)           error: `verbose` must be a logical vector, not the string "silent".
+control with misspelt knob                     ran, N = 787
+start_graph without trans_matrix               ran, N = 787
+target with no trial_success                   error: `target` requires `trial_success` to be a <multigrain_trial_success> object; see `trial_success()`.
+local_power_target all NA, no target           error: Provide at least one feasibility criterion: `target` and/or `local_power_target`.
+negative effect on a floored hypothesis        error: `local_power_target` sets a floor for hypotheses 2 with non-positive `effect_size`; increasing `n` cannot meet it.
+graph_optimize_n (US alias, as in NEWS)        ran: TRUE
+RNG restored after seed = 1                    TRUE
+EXPECTED: sigma that is not a correlation matrix, NA or Inf effects, alpha 0 or 1, a target above 1 for a measure that can exceed 1, n_range that is not whole or too large, and misspelt control knobs each get a clear message or work as documented

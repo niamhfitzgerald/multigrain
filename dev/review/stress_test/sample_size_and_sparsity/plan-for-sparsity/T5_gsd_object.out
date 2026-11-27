@@ -1,0 +1,5 @@
+class of the group sequential result: multigrain_graph_optimal 
+pvals = the transformed spec             error: `pvals` must be a double matrix, not a <multigrain_pvals_gsd> object.
+pvals = the final-analysis p-values      error: `graph_optimal` does not store `alpha`; supply it explicitly.
+final-analysis p-values, alpha = 0.025   error: Element trial_success of `custom_power` was created with `trial_success_gsd()` and needs the analysis at which each hypothesis was rejected. ✖ `calc_power_pvals()` supplies only fixed-sample rejection
+EXPECTED: graph_simplify() refuses a group sequential result with a message saying it handles fixed-sample graphs only

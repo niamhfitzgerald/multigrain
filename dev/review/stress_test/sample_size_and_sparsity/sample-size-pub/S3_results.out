@@ -1,0 +1,107 @@
+the help example, verbose = FALSE: N = 440 | warnings: 0 
+N == n_final: TRUE | n_init: 441 | fitness: 0.00115 
+power$trial_success at n_final: 0.90025 | target: 0.9 
+graph valid flag: TRUE 
+print():
+<multigrain_graph_optimal>
+Optimal graph found (given user-defined constraints on graph and computational resources):
+
+Selected sample size N*: 440
+Phase 1 starting point n: 441
+N_max: 1000
+
+Hypothesis weights:
+    H1     H2     H3 
+0.3755 0.3625 0.2620 
+
+Transition matrix:
+   H1 H2 H3
+H1  0  1  0
+H2  1  0  0
+H3  1  0  0
+
+Trial success function:
+r1 || r2 || r3
+
+Value of trial success measure:
+0.9002
+Trial success target: 0.9
+
+Solution source:
+Two-phase sample-size optimisation (bisection + Cauchy-mutation evolutionary search)
+summary():
+Optimisation summary
+
+Optimisation results:
+
+Hypothesis weights:
+    H1     H2     H3 
+0.3755 0.3625 0.2620 
+
+Transition matrix:
+   H1 H2 H3
+H1  0  1  0
+H2  1  0  0
+H3  1  0  0
+
+Sample-size optimisation:
+Selected sample size n*: 440
+Phase 1 starting point n: 441
+Total generations run: 225
+Accepted step-downs: 1
+Trial success target: 0.9
+
+Trial success function:
+r1 || r2 || r3
+
+Value of trial success measure:
+0.9002
+
+Power metrics:
+Power for each hypothesis:
+[1] 0.6872 0.6256 0.4402
+Expected number of rejections: 1.75
+Probability of at least one rejection: 0.9002
+Probability of rejecting all hypotheses: 0.2248
+
+Graph constraints:
+Constraints on hypothesis weights:
+H1 H2 H3 
+NA NA NA 
+
+Constraints on transition matrix:
+   H1 H2 H3
+H1  0 NA NA
+H2 NA  0 NA
+H3 NA NA  0
+
+Solution source:
+Two-phase sample-size optimisation (bisection + Cauchy-mutation evolutionary search)
+<multigrain_graph_optimal>
+Optimal graph found (given user-defined constraints on graph and computational resources):
+
+Selected sample size N*: 440
+Phase 1 starting point n: 441
+N_max: 1000
+
+Hypothesis weights:
+    H1     H2     H3 
+0.3755 0.3625 0.2620 
+
+Transition matrix:
+   H1 H2 H3
+H1  0  1  0
+H2  1  0  0
+H3  1  0  0
+
+Trial success function:
+r1 || r2 || r3
+
+Value of trial success measure:
+0.9002
+Trial success target: 0.9
+
+Solution source:
+Two-phase sample-size optimisation (bisection + Cauchy-mutation evolutionary search)
+plot(): ran 
+exact P(at least one) of the returned graph at n = N: 0.9001346 

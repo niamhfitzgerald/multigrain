@@ -1,0 +1,2 @@
+nsim = 1: N = 523 | local power at N: 1 1 | warnings about nsim: 0 
+EXPECTED: an error or a warning that one simulated trial cannot estimate power (the default is 50,000)

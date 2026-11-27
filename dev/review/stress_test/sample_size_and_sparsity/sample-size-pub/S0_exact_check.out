@@ -1,0 +1,4 @@
+exact (exact2.R):     0.80037 0.80286 0.86341 0.73982 
+multigrain, 400,000:  0.80120 0.80307 0.86398 0.74028 
+standard error of a power near 0.8 on 400,000 trials: 0.00063 
+EXPECTED: the two agree within a few standard errors (columns: R1, R2, at least one, both)

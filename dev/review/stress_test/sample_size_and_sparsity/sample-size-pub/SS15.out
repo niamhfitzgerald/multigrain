@@ -1,0 +1,3 @@
+help: @param effect_size (numeric) Length-\eqn{m} vector of standardised effect sizes \eqn{\delta}: the non-centrality of test statistic \eqn{j} at per-arm sample size \eqn{n} is \eqn{\delta_j \sqrt{n}}. [calc_ncp()] can help derive values from nominal power at a reference sample size. 
+per-arm n for d = 0.2 by the usual two-sample formula: 526 | graph_optimise_n() with effect_size = 0.2: 263 
+EXPECTED: the help says how to turn a standardised difference into effect_size (d / sqrt(2) for a two-arm z-test with n per arm), so that the two agree
