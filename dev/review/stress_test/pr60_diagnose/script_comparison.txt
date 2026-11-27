@@ -1,0 +1,119 @@
+Every script in reprex/ (beside this folder), run on 27 November 2026 from the root of a fresh copy of each build.
+31ada01: gsd-build-spending, unchanged since 5 November.
+45155aa: 31ada01 with PR #60 (59-diagnosis-mode-improvements, 4ab98f1) merged in. 45155aa is the git tree of the merge;
+         it also brings main's two later commits (CRAN badges in the README, version 1.0.0.9003). It is on no branch.
+'recorded' is the output shown in the catalogue (captured on 31ada01 on 18 and 20 November).
+Trailing spaces are ignored.
+
+script                 exit exit  31ada01 = recorded   45155aa = 31ada01
+                       31ad 4515
+A1                        0    0  same                 same
+A2                        0    0  differs              differs              (run-to-run values)
+A3                        0    0  same                 same
+A4                        0    0  same                 same
+A5                        0    0  same                 same
+B1                        0    0  same                 same
+B2                        0    0  same                 same
+B3_power                  0    0  same                 same
+B3_simulators             0    0  same                 same
+B4                        0    0  same                 same
+B5                        0    0  same                 same
+B6                        0    0  same                 same
+B7                        0    0  same                 same
+B9                        0    0  same                 same
+C1                        0    0  same                 same
+C10                       0    0  same                 same
+C11                       0    0  same                 same
+C12                       0    0  same                 same
+C13                       0    0  differs              differs              (run-to-run values)
+C14                       0    0  same                 same
+C15                       0    0  same                 same
+C16                       0    0  same                 same
+C17                       0    0  differs              differs              (run-to-run values)
+C18                       0    0  same                 same
+C19                       0    0  same                 same
+C2                        0    0  same                 same
+C20                       0    0  same                 same
+C21                       0    0  same                 same
+C22                       0    0  same                 same
+C23                       0    0  same                 same
+C3                        0    0  same                 same
+C4                        0    0  same                 same
+C5                        0    0  same                 same
+C6                        0    0  same                 same
+C7                        0    0  same                 same
+C8                        0    0  same                 same
+C9                        0    0  same                 same
+DOC1                      0    0  same                 same
+DOC10                     0    0  same                 same
+DOC11                     0    0  same                 same
+DOC12                     0    0  same                 same
+DOC13                     0    0  same                 same
+DOC14                     0    0  same                 same
+DOC15                     0    0  same                 same
+DOC16                     0    0  same                 differs              (version number only, 1.0.0.9002 to 1.0.0.9003; error still present)
+DOC17a                    0    0  same                 same
+DOC17b                    0    0  same                 same
+DOC17c                    0    0  same                 same
+DOC17d                    0    0  same                 same
+DOC17f                    0    0  same                 same
+DOC17g                    0    0  same                 same
+DOC17h                    0    0  same                 same
+DOC18                     0    0  same                 same
+DOC19                     0    0  same                 same
+DOC2                      0    0  same                 same
+DOC4                      0    0  same                 same
+DOC6                      0    0  same                 same
+DOC7                      0    0  same                 same
+DOC8                      0    0  same                 same
+DOC9                      0    0  same                 same
+DS1                       0    0  same                 same
+DS2                       0    0  same                 same
+DS3                       0    0  same                 same
+D_ggplot2_optional        0    0  same                 same
+D_global_output           0    0  same                 same
+D_graphics_undeclared     0    0  same                 same
+D_local_weights           0    0  same                 same
+D_plot_rounding           0    0  same                 same
+D_power_nominal           0    0  same                 same
+ENV01                     0    0  same                 same
+ENV02                     0    0  differs              differs              (run-to-run values)
+ENV03_power               0    0  same                 same
+ENV03_spending            0    0  same                 same
+ENV04                     0    0  same                 same
+ENV05                     0    0  same                 same
+ENV08                     0    0  same                 same
+HS1                       0    0  same                 same
+HS10                      0    0  same                 same
+HS2                       0    0  same                 same
+HS3                       0    0  same                 same
+HS4                       0    0  same                 same
+HS5                       0    0  same                 same
+HS6                       0    0  same                 same
+HS7                       0    0  same                 same
+HS8                       0    0  same                 same
+HS9                       0    0  same                 same
+MEM1                      0    0  same                 same
+MEM3                      0    0  differs              differs              (run-to-run values)
+MEM4                      0    0  same                 same
+SR1                       0    0  same                 same
+SR2                       0    0  same                 same
+ST1                       0    0  same                 same
+UT2                       0    0  same                 same
+UT3                       0    0  same                 same
+UT4                       0    0  same                 same
+UT5                       0    0  same                 same
+UT6                       0    0  same                 same
+
+Totals: 97 scripts. All exit with status 0 on both builds.
+31ada01 = recorded: 92 of 97 (the other 5: run-to-run values).
+45155aa = 31ada01: 91 of 97 (the other 6: run-to-run values, and DOC16's version number).
+
+main, before and after 26 November (508d0b7 and 8ea260c): the seven scripts that read the README, DESCRIPTION or NEWS.md.
+DOC7                   same
+DOC9                   same
+DOC13                  same (exit status 1 on both: it needs the group sequential file, as on 18 November)
+DOC16                  differs in the version number only (1.0.0.9002 to 1.0.0.9003)
+DOC18                  same
+D_ggplot2_optional     same
+D_graphics_undeclared  same

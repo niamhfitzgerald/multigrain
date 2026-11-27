@@ -583,6 +583,11 @@ if (m_constraint != m) {
 
 With this change the first call prints the diagnosis and stops with "The transition matrix constraint has 3 rows and 3 columns while the hypothesis weight vector contains 4 elements"; the second stops with "`graph_constraint` is defined for 3 hypotheses, but `pvals` holds 4". Only the text of errors changes; valid input is untouched.
 
+**If PR #60 is merged (27 November 2026).** PR #60 (`59-diagnosis-mode-improvements`, `4ab98f1`, not merged) gives every assertion of a graph constraint a `diagnose` argument, so that in diagnose mode the message no longer ends with the hint to re-run with `diagnose = TRUE`. It does not fix C8: the script gives the same output on `31ada01` with PR #60 merged in [simulated]. Two things would change:
+
+- `assert_hc_tc_consistency()` moves to `R/graph_constraint_validation.R:99-122`.
+- The fix above should call `assert_hc_tc_consistency(sizes, diagnose = diagnose)`. As written, it brings the hint back in diagnose mode. With `diagnose` passed on, the hint appears only when `diagnose = FALSE`. This was tested in a session on the merged build ([`pr60_diagnose/C8_fix_diagnose.R`](pr60_diagnose/C8_fix_diagnose.R)). On `31ada01` the extra argument is refused ("unused argument"), so the fix stays as shown until PR #60 is merged.
+
 ---
 
 <a name="C9"></a>

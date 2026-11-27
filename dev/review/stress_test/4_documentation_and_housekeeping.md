@@ -493,6 +493,8 @@ EXPECTED: text, formula, code and stored results use one measure (0.75 for this 
 
 This has not been implemented or tested: the stored graph, the figure and the table have to be recomputed with the article's 1,000,000 trials. The script then prints 0.75 on both score lines. The alternative is to keep the code and the results and change the text and the formula to "both primary comparisons", which needs no recomputation.
 
+**If PR #60 is merged (27 November 2026).** Merging PR #60 (`59-diagnosis-mode-improvements`, `4ab98f1`, not merged) also brings `main`'s CRAN badges (#57), three lines near the top of `README.Rmd`. `README.Rmd:103` then becomes 106; the article's lines do not move. The script gives the same output on `31ada01` with PR #60 merged in [simulated]. The same move follows from any later merge of `main`.
+
 ---
 
 <a name="DOC2"></a>
@@ -753,6 +755,8 @@ EXPECTED: a 'New functionality' heading that names all seven functions and the n
 ```
 
 With this change the script prints `TRUE` for every function and for gsDesign. Patches 64 and 71 were written before that heading existed, so they are likely to conflict in `NEWS.md` (not checked: the series is not in this repository). The block above is shortened; the tested patches also add one entry for each group of fixes in the series, which matter only if those fixes are taken.
+
+**If PR #60 is merged (27 November 2026).** PR #60 (`59-diagnosis-mode-improvements`, `4ab98f1`, not merged) adds a three-line entry under "Minor improvements and bug fixes", so the development section becomes `NEWS.md:3-67`. The three missing names are still missing, and the script gives the same output on `31ada01` with PR #60 merged in [simulated].
 
 ---
 
@@ -1327,6 +1331,7 @@ EXPECTED: the same inputs in both, or no claim that one walks through the other
 
 **Potential fix.** Either use the article's inputs in the README, or change the link text to "a longer worked example on a similar asthma trial". The second is one line. Whichever is chosen, settle DOC1 (`&&` or `||`) first so that the two measures agree.
 
+**If PR #60 is merged (27 November 2026).** Merging PR #60 (`59-diagnosis-mode-improvements`, `4ab98f1`, not merged) also brings `main`'s CRAN badges (#57), three lines near the top of `README.Rmd`. `README.Rmd:70-86`, `:102-104` and `:160` then become 73-89, 105-107 and 163; the article's lines do not move. The script gives the same output on `31ada01` with PR #60 merged in [simulated]. The same move follows from any later merge of `main`.
 
 ---
 
@@ -1622,6 +1627,8 @@ EXPECTED: graph_optimise_gsd() returns the best gamma for the fixed graph
 ```
 
 **Potential fix.** Allow a fully fixed graph when `pvals` is a spec, and return the profile over gamma alone. Or document the workaround loop in the article.
+
+**If PR #60 is merged (27 November 2026).** PR #60 (`59-diagnosis-mode-improvements`, `4ab98f1`, not merged) drops the hint to re-run with `diagnose = TRUE` when diagnose mode is already on. The script leaves `diagnose` at its default, `FALSE`, so its output is the same on `31ada01` with PR #60 merged in [simulated]. Only the line references would move: `assert_graph_constraint_not_full()` to `R/graph_constraint_validation.R:154`, with the message at line 166.
 
 ---
 

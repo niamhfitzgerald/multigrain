@@ -1,0 +1,12 @@
+Test suite, 27 November 2026, run with testthat::test_dir() on the installed build (NOT_CRAN=true, 2 processes),
+in the set-up of "Running the scripts" in the parent README. The tests skip when vdiffr, svglite, graphicalMCP or
+gMCPLite is missing, and none of them was installed here, so the plot snapshots and the comparisons with those
+packages did not run on either build.
+
+31ada01: 49 files | 3702 expectations | 0 failed | 44 tests skipped | 0 errors
+45155aa: 49 files | 3716 expectations | 0 failed | 44 tests skipped | 0 errors
+
+PR #60 adds 14 expectations, all in the three files tests/testthat/test-*_constraint_validation.R (136 on 31ada01,
+150 on 45155aa). With test-graph_constraint.R (101 on both), the four files pass on both builds with no failures
+and no new snapshots.
+R CMD check was not run.

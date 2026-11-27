@@ -1,6 +1,6 @@
 # Stress test of `gsd-build-spending`: the errors, one by one
 
-Niamh Fitzgerald, October and November 2026. Tested on `gsd-build-spending` at `31ada01` (5 November 2026). That branch holds a rebased copy of all of `gsd-build` (the group sequential functions and the efficacy stopping rule `stopping_rule_gsd()`), the joint search over spending parameters and graph, and two merges of `main`: multigrain 1.0.0 (on CRAN since 18 October 2026), and on 4 November the faster graphical shortcut and the renamed verbosity option. Every script of the earlier versions was also run on `gsd-build-spending` at `5585caf` (the head tested on 21 October) and on `main` at `508d0b7`; the earlier versions ran them on `gsd-build` at `8af8adb`. The scripts added on 18 November (HS1 to HS10) were run on `31ada01` only, and ENV08 on all three. On 20 November a deeper test of `31ada01` was added in [`deep_31ada01/`](deep_31ada01/): the group sequential results against references written without multigrain, and wide sweeps of input. It found DS1 to DS3, whose scripts were run on `31ada01` and `5585caf`.
+Niamh Fitzgerald, October and November 2026. Tested on `gsd-build-spending` at `31ada01` (5 November 2026). That branch holds a rebased copy of all of `gsd-build` (the group sequential functions and the efficacy stopping rule `stopping_rule_gsd()`), the joint search over spending parameters and graph, and two merges of `main`: multigrain 1.0.0 (on CRAN since 18 October 2026), and on 4 November the faster graphical shortcut and the renamed verbosity option. Every script of the earlier versions was also run on `gsd-build-spending` at `5585caf` (the head tested on 21 October) and on `main` at `508d0b7`; the earlier versions ran them on `gsd-build` at `8af8adb`. The scripts added on 18 November (HS1 to HS10) were run on `31ada01` only, and ENV08 on all three. On 20 November a deeper test of `31ada01` was added in [`deep_31ada01/`](deep_31ada01/): the group sequential results against references written without multigrain, and wide sweeps of input. It found DS1 to DS3, whose scripts were run on `31ada01` and `5585caf`. On 27 November every script was run again on `31ada01`, and on `31ada01` with PR #60 merged in ([`pr60_diagnose/`](pr60_diagnose/)).
 
 This folder lists the errors found in stress testing multigrain. Each entry has the same four parts:
 
@@ -144,6 +144,7 @@ This branch changes no package code. It adds this folder and nothing else, so ev
 | [`stopping_rule/`](stopping_rule/) | Checks of the stopping rule, with their output (see "The stopping rule: what was checked") | 3 scripts |
 | [`rerun_31ada01/`](rerun_31ada01/) | The rerun of 18 November 2026: the scripts on `5585caf`, `31ada01` and `main` compared, `R CMD check` and the test suite, the stopping-rule checks on `31ada01` (`SR_*_31ada01.out`), and the outputs of the checks of the merged shortcut (`shortcut/`) | 5 files and a folder |
 | [`deep_31ada01/`](deep_31ada01/) | The deep stress test of `31ada01` (20 November 2026): decision times, repeated p-values, familywise error, gains, rules and the joint spending search against references written without multigrain, input sweeps, extreme designs and the articles, with its own README. The source of DS1 to DS3 | 10 checks |
+| [`pr60_diagnose/`](pr60_diagnose/) | PR #60 checked on 27 November 2026: every script on `31ada01` with PR #60 merged in, the test suite, the new messages, C8's fix with `diagnose` passed on, and the scripts that read `main`'s README, DESCRIPTION and NEWS.md on `8ea260c`, with its own README | 2 scripts |
 | [`rerun_5585caf/`](rerun_5585caf/) | The rerun of 21 October 2026 on `5585caf`: every script on it and on `8af8adb` compared, and the `R CMD check` and test suite results | 2 files |
 | [`fast_shortcut_and_family_opt/`](fast_shortcut_and_family_opt/) | A separate stress test of two newer branches, `fast-shortcut` and `family-opt` (21 October 2026), with its own README | 5 findings |
 | [`split_merge_and_vignette/`](split_merge_and_vignette/) | A separate stress test of two newer branches, `split-merge` and `trial_success_vignette` (18 November 2026), with its own README | see its README |
@@ -254,16 +255,17 @@ The fast shortcut was stress tested on its own branch at `62bba6a` on 21 October
 
 ## Other branches
 
-Four newer branches start from `main`. Two of them were stress tested on 21 October, in [`fast_shortcut_and_family_opt/`](fast_shortcut_and_family_opt/); the other two on 18 November, in [`split_merge_and_vignette/`](split_merge_and_vignette/). Each folder has its own README.
+Five newer branches start from `main`. Two of them were stress tested on 21 October, in [`fast_shortcut_and_family_opt/`](fast_shortcut_and_family_opt/); two on 18 November, in [`split_merge_and_vignette/`](split_merge_and_vignette/); and one on 27 November, in [`pr60_diagnose/`](pr60_diagnose/). Each folder has its own README.
 
 - `fast-shortcut`: merged into `main` (PR #48, `c17b75a`) and into `gsd-build-spending`. See "The merged shortcut: what was checked" above.
 - `family-opt` (`851f58e`, PR #46): unchanged since 21 October. Its five findings stand and are kept in that folder: FAM1 (severity 2) is a missing p-value inside a family; A4 (severity 1) and MEM1 (severity 2) reach the families code; FAM3 (severity 3) widens C20; FAM2 (severity 4) is about node labels.
 - `split-merge` (`ff9d907`, PR #53): replaces the mutation of the genetic algorithm in `graph_optimise()`. The new mutation is sound, and on three problems it found graphs 0.0006 to 0.0018 better on fresh trials, more repeatably, in 1.5 to 3.2 times the time. Merging the branch into `gsd-build-spending` would stop `graph_optimise_gsd()` whenever the global search runs, its default, with "could not find function \".make_cauchy_mutation_multi\"". Git reports conflicts only in `.gitignore` and `NEWS.md`, so nothing at merge time would show it (SM1 in that folder). B2 still holds there. On 18 November the branch moved to `c441d95` (documentation, a check on `scale`, tests); a dry-run merge of it gives the same result, so SM1 still holds [read]. The other checks were not rerun on `c441d95`.
 - `trial_success_vignette` (`b1c9f21`, PR #54): a rewrite of the trial success article for `main`. Its code runs on the branch and on `main`, with the same output apart from compile messages. It sets the old verbosity option, so once `main` is merged into it the article prints 14 compile messages (ENV08). It merges into `main` cleanly; merging it into `gsd-build-spending` conflicts in three files, two of them the article and its committed Quarto intermediate (UT5).
+- `59-diagnosis-mode-improvements` (`4ab98f1`, PR #60, opened 26 November): drops the hint to re-run with `diagnose = TRUE` from the messages of `graph_constraint()` when diagnose mode is already on. It merges into `gsd-build-spending` with no conflicts. On that merge every script gives the same output as on `31ada01`, apart from run-to-run values and DOC16's version number, and the test suite passes; it fixes no entry. C8, HS4, DOC1, DOC7 and DOC18 note what would change if it is merged ([`pr60_diagnose/`](pr60_diagnose/)).
 
 ## Not tested
 
-- Windows and macOS.
+- Windows. On macOS only the merged build of 27 November was installed into its own library and loaded, and the PR #60 messages checked (R 4.6.2, arm64); no catalogue script was run there.
 - A p-value matrix above 2^31 elements (entry MEM1 was established by reading the code and by arithmetic; the machine had too little memory to run it).
 - The branches `sample-size-pub` and `plan-for-sparsity`, beyond reading how they would merge.
 - The stopping rule on a real design (a confidential GSK design was not used here), and with spending functions other than O'Brien-Fleming type.
@@ -274,9 +276,20 @@ Four newer branches start from `main`. Two of them were stress tested on 21 Octo
 
 ## Changes from earlier versions
 
-### This version: deep stress test of `31ada01` (20 November 2026)
+### This version: PR #60 checked (27 November 2026)
 
-The fourth version (18 November 2026, commit `ca7efd9`) reran the catalogue on `31ada01`. This version adds a deeper test of the same commit, in [`deep_31ada01/`](deep_31ada01/), with its own README.
+The fifth version (20 November 2026, commits `4279b09` and `bf92389`) added the deep stress test of `31ada01`. On 26 November `main` moved to `8ea260c`, and Dragoș opened PR #60 (`59-diagnosis-mode-improvements`, `4ab98f1`). `gsd-build-spending` did not move, so this catalogue still describes `31ada01`.
+
+- **PR #60** drops the hint to re-run with `diagnose = TRUE` from the messages of `graph_constraint()` when diagnose mode is already on. It merges into `31ada01` with no conflicts. Every script was run on `31ada01` and on the merge: all exit with status 0, and 91 of 97 give the same output on both. The other 6 differ only in run-to-run values and in DOC16's version number. No entry is fixed, and the test suite passes on both ([`pr60_diagnose/`](pr60_diagnose/)).
+- **Notes added:** C8, HS4, DOC1, DOC7 and DOC18 say what would change if PR #60 is merged. Their line references move: C8 and HS4 with PR #60's code, DOC7 with its NEWS entry, and DOC1 and DOC18 with `main`'s CRAN badges, which the merge brings in. C8's fix would also need to pass `diagnose` on, which was tested in a session on the merge.
+- **Recheck:** on `31ada01`, 92 of 97 scripts give the recorded output; A2, C13, C17, ENV02 and MEM3 differ only in run-to-run values.
+- **`main`** moved from `508d0b7` to `8ea260c`: CRAN badges in the README (#57) and the version number (#58). No package code changed. The seven scripts that read the README, DESCRIPTION or NEWS.md give the same output on both, apart from DOC16's version number, so the "On `main`" column stands.
+- **macOS:** the merge was installed and loaded on a Mac (R 4.6.2, arm64). No catalogue script was run there.
+- The other 92 entries are unchanged.
+
+### Fifth version: deep stress test of `31ada01` (20 November 2026)
+
+The fourth version (18 November 2026, commit `ca7efd9`) reran the catalogue on `31ada01`. The fifth version added a deeper test of the same commit, in [`deep_31ada01/`](deep_31ada01/), with its own README.
 
 - **Added:** DS1 (severity 2), DS2 and DS3 (severity 3). Their scripts were run on `31ada01` and `5585caf` with the same output (DS3's apart from progress messages, since the verbosity option had its old name at `5585caf`). The fixed-sample parts of DS2 and DS3 were also run on `main`. The fixes of DS1 and DS3 were tried in a session.
 - **Rechecked:** C20's fix of the type message still works on `31ada01`, on both power functions (`deep_31ada01/fix_tests/`).

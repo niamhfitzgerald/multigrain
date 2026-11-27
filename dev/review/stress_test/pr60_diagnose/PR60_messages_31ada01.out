@@ -1,0 +1,5 @@
+multigrain 1.0.0.9002 
+fixed graph, diagnose = FALSE: No hypothesis or transition weights to optimise. ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`. 
+fixed graph, diagnose = TRUE:  No hypothesis or transition weights to optimise. ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`. 
+row sum 1.5, diagnose = TRUE:  Some transition matrix values are greater than 1. ℹ For a more detailed diagnosis run `graph_constraint()` with `diagnose = TRUE`. 
+EXPECTED: the hint to re-run with diagnose = TRUE only in the diagnose = FALSE line (PR #60)
