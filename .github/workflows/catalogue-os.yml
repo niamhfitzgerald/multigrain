@@ -1,0 +1,106 @@
+# Runs every script of the multigrain error catalogue on Windows, macOS and Linux,
+# against gsd-build-spending at 31ada01, and commits the outputs to this branch.
+name: Catalogue scripts on Windows and macOS
+
+on:
+  push:
+    branches: [catalogue-os-check]
+    paths: [".github/workflows/catalogue-os.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 240
+    env:
+      NOT_CRAN: true
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+    steps:
+      - name: Check out multigrain at 31ada01
+        uses: actions/checkout@v4
+        with:
+          repository: GSK-Biostatistics/multigrain
+          ref: 31ada018695e40bf923d3de47bcb2188b808b4d5
+          path: pkg
+
+      - name: Check out the catalogue
+        uses: actions/checkout@v4
+        with:
+          ref: stress-test-errors-31ada01
+          path: cat
+          sparse-checkout: dev/review/stress_test
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: pkg
+          dependencies: '"all"'
+          extra-packages: any::data.table, any::sessioninfo
+
+      - name: Install multigrain 31ada01
+        shell: bash
+        run: R CMD INSTALL pkg
+
+      - name: Run the catalogue scripts
+        shell: bash
+        run: |
+          out="$GITHUB_WORKSPACE/results/${{ runner.os }}"
+          mkdir -p "$out"
+          cd pkg
+          for f in ../cat/dev/review/stress_test/reprex/*.R; do
+            s=$(basename "$f" .R)
+            start=$(date +%s)
+            Rscript "$f" > "$out/$s.out" 2>&1
+            echo "$s $? $(( $(date +%s) - start ))" >> "$out/_status.txt"
+          done
+          echo DONE >> "$out/_status.txt"
+
+      - name: Run the test suite
+        shell: bash
+        run: |
+          out="$GITHUB_WORKSPACE/results/${{ runner.os }}"
+          cd pkg
+          Rscript -e 'suppressMessages(library(testthat)); suppressMessages(library(multigrain)); r <- as.data.frame(test_dir("tests/testthat", reporter = "silent", package = "multigrain", load_package = "installed", stop_on_failure = FALSE)); cat("files", length(unique(r$file)), "| expectations", sum(r$nb), "| failed", sum(r$failed), "| tests skipped", sum(r$skipped), "| tests with errors", sum(r$error), "\n"); bad <- r[r$failed > 0 | r$error, c("file", "test")]; if (nrow(bad)) print(bad, row.names = FALSE)' > "$out/_tests.txt" 2>&1 || true
+          Rscript -e 'sessioninfo::session_info()' > "$out/_session.txt" 2>&1 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ runner.os }}
+          path: results/${{ runner.os }}
+
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: catalogue-os-check
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+          pattern: results-*
+          merge-multiple: false
+      - name: Commit the outputs
+        shell: bash
+        run: |
+          for d in results/results-*; do mv "$d" "results/${d#results/results-}"; done
+          git config user.name "Niamh Fitzgerald"
+          git config user.email "niamhfitzgerald@btinternet.com"
+          git add results
+          git commit -m "Catalogue script outputs on Windows, macOS and Linux (run ${{ github.run_id }})" || exit 0
+          git push origin HEAD:catalogue-os-check
