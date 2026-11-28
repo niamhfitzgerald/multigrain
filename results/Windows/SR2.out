@@ -1,0 +1,8 @@
+stopping_rule_gsd("R1 and R2"):
+  Symbol `R1` in a stopping condition is not a rejection indicator (`r1`, `r2`, ...). ℹ Use `!!` to inject values from the calling environment, e.g. `stopping_rule_gsd(r1 + r2 >= !!R1)`.
+stopping_rule_gsd("r0 or r1"):
+  Symbol `r0` in a stopping condition is not a rejection indicator (`r1`, `r2`, ...). ℹ Use `!!` to inject values from the calling environment, e.g. `stopping_rule_gsd(r1 + r2 >= !!r0)`.
+stopping_rule_gsd("r01"):
+  Symbol `r01` in a stopping condition is not a rejection indicator (`r1`, `r2`, ...). ℹ Use `!!` to inject values from the calling environment, e.g. `stopping_rule_gsd(r1 + r2 >= !!r01)`.
+EXPECTED: a message saying that rejection indicators are written r1, r2, ...
+          (lower-case r, numbered from 1), not advice to inject `R1` with !!

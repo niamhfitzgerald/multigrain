@@ -1,4 +1,4 @@
-one uninterrupted call takes 1.6 s
-interrupt sent at 0.5 s, acted on at 1.5 s
+one uninterrupted call takes 1.7 s
+interrupt sent at 0.5 s, acted on at 1.6 s
 the call ran to its end before the interrupt was seen: TRUE 
 EXPECTED: the call abandoned shortly after 0.5 s (FALSE in the line above)

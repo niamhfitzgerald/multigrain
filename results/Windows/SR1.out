@@ -1,0 +1,5 @@
+no rule    stop at analysis 1, 2, 3: 0.000 0.053 0.947   disjunctive power: 0.969
+!r1        stop at analysis 1, 2, 3: 0.995 0.000 0.005   disjunctive power: 0.011
+r1 || TRUE stop at analysis 1, 2, 3: 1.000 0.000 0.000   disjunctive power: 0.011
+EXPECTED: a warning (or an error) that `!r1` and `r1 || TRUE` hold with no rejection,
+          so they stop trials for futility, not for efficacy

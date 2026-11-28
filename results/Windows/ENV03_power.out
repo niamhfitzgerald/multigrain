@@ -1,0 +1,4 @@
+columns of pvals:                OS PFS ORR 
+graph written as OS, PFS, ORR:   0.87605 0.75965 0.62975 
+graph written as ORR, OS, PFS:   0.82315 0.7672 0.64985 
+EXPECTED: the first line of numbers again (matched by name), or an error that the names disagree

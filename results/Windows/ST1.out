@@ -1,0 +1,5 @@
+level: 0.00975   cumulative spend at the two analyses: 0.00975 0.00975 
+repeated p-value of a final p-value of 1e-4: 0.00801 
+largest final p-value rejected at level 0.00975 : 0.0004038 
+exact type I error of the hypothesis: 0.009905 = 1.0159 x its level
+EXPECTED: no final p-value rejected at this level, since nothing is left to spend; type I error 0.00975

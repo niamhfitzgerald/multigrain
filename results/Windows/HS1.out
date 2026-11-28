@@ -1,0 +1,6 @@
+solution source: global 
+reported gamma: -2 
+profile row at the reported gamma: diff = 0.015 
+profile row with diff 0 (the profile's own optimum): gamma = -0.5 
+  within 5e-4 of the maximum on [-2, -2]; fixed-graph plateau [-2, -2]
+EXPECTED: diff 0 at the reported gamma, or a note that the profile and its plateaus come from another design

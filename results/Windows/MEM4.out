@@ -1,0 +1,5 @@
+There were 50 or more warnings (use warnings() to see the first 50)
+score with the 5 x 5 matrix:   4.803452e+291 
+an error was raised:           FALSE 
+score with a 20 x 20 matrix:   80 
+EXPECTED: an error for the 5 x 5 matrix, which is too small for 20 weights

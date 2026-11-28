@@ -1,0 +1,6 @@
+ hypothesis analyses matured_at look_back spending
+         H1     1, 2          2     FALSE       H3
+         H2     1, 2          2     FALSE       H1
+         H3     1, 2          2     FALSE       H2
+interim nominal boundary at the full level, H1 H2 H3: 0.0155 0.00153 0.00153 
+EXPECTED: 0.00153 0.00153 0.0155 (matched by name), or an error that the names are in another order

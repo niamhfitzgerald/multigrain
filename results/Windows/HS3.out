@@ -1,0 +1,6 @@
+sf_hsd_opt(id = ""): accepted
+sf_hsd_opt(id = "  "): accepted
+H2: sfHSD(param =  in [-1, 0])
+: bounds [-1, 0], step 0.5, 3 nodes, start -0.5
+resolve_pvalues_gsd() with that name: `spending_param` value NA for is not a node of its lattice. ℹ The nearest nodes are NA and NA; the lattice runs from -1 to 0 in steps of 0.5. 
+EXPECTED: an error from sf_hsd_opt(): id must be a non-empty string

@@ -1,0 +1,5 @@
+committed: TRUE 
+"does not exist yet"   in .rmarkdown: TRUE  in .qmd: FALSE
+"0.5833"               in .rmarkdown: TRUE  in .qmd: FALSE
+*.rmarkdown in .gitignore or .Rbuildignore: FALSE 
+EXPECTED: no .rmarkdown file in the repository, and *.rmarkdown ignored

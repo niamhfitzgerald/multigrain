@@ -1,0 +1,5 @@
+spending = gsDesign::sfHSD          argument "param" is missing, with no default
+spending = gsDesign::sfPower        argument "param" is missing, with no default
+spending = gsDesign::sfExponential  argument "param" is missing, with no default
+the wrapped form, function(a, t) gsDesign::sfHSD(a, t, param = -4): accepted 
+EXPECTED: a message that names the hypothesis and shows the wrapped form

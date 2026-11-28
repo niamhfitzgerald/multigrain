@@ -1,0 +1,3 @@
+resolve_pvalues_gsd(spec,  5): `spending_param` value 5 for gamma is not a node of its lattice. ℹ The nearest nodes are 0 and NA; the lattice runs from -1 to 0 in steps of 0.5.
+resolve_pvalues_gsd(spec, -5): `spending_param` value -5 for gamma is not a node of its lattice. ℹ The nearest node is -1; the lattice runs from -1 to 0 in steps of 0.5.
+EXPECTED: for 5, a message that the value is outside the lattice and the nearest node is 0

@@ -8,8 +8,7 @@ Starting 1 test process.
 > test-optimisation_gsd.R:   2.00  0.50  0.8800  0.920 7.666667e-05
 > test-optimisation_gsd.R:   4.00  0.50  0.7250  0.740 9.000000e-05
 > test-optimisation_gsd.R:   8.00  0.50  0.4685  0.350 4.611111e-05
-> test-optimisation_gsd.R:  16.00  0.50
-> test-optimisation_gsd.R:   0.1220  0.145 1.358824e-04
+> test-optimisation_gsd.R:  16.00  0.50  0.1220  0.145 1.358824e-04
 > test-optimisation_gsd.R:   0.25  0.75  0.9920  0.990 0.000000e+00
 > test-optimisation_gsd.R:   0.50  0.75  0.9805  0.960 3.500000e-05
 > test-optimisation_gsd.R:   1.00  0.75  0.9125  0.920 6.875000e-05

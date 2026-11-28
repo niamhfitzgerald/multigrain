@@ -4,8 +4,7 @@ Starting 1 test process.
 > test-optimisation_gsd.R:      r delta w1_star w1_hat          gap
 > test-optimisation_gsd.R:   0.25  0.50  0.9970  1.000 1.900000e-05
 > test-optimisation_gsd.R:   0.50  0.50  0.9850  0.990 2.666667e-05
-> test-optimisation_gsd.R:   1.00  0.50
-> test-optimisation_gsd.R:   0.9555  0.960 2.750000e-05
+> test-optimisation_gsd.R:   1.00  0.50  0.9555  0.960 2.750000e-05
 > test-optimisation_gsd.R:   2.00  0.50  0.8800  0.920 7.666667e-05
 > test-optimisation_gsd.R:   4.00  0.50  0.7250  0.740 9.000000e-05
 > test-optimisation_gsd.R:   8.00  0.50  0.4685  0.350 4.611111e-05
