@@ -1,0 +1,4 @@
+cores on this machine: 4 
+num_threads = 65536: child exit status 0 
+num_threads = 65537: child exit status 139 (139 = segmentation fault)
+EXPECTED: exit status 0 for both, with the request capped at the number of cores, or an R error

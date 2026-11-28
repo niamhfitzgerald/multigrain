@@ -1,0 +1,3 @@
+reported gain: 0.693   fresh-draws gain: 0.6936 
+fresh gain, recomputed: 0.6936   standard error: 0.0011 
+EXPECTED: an optimism (reported minus fresh) larger than its standard error, or the standard error quoted beside it

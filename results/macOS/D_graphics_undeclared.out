@@ -1,0 +1,5 @@
+namespaces the package imports from: ggplot2, graphics, Rcpp, RcppParallel, rlang 
+imported and not declared in DESCRIPTION: graphics 
+what is imported from it: plot 
+where the plot() generic lives in this R: base 
+EXPECTED: every namespace in NAMESPACE is under Imports, as stats and utils are

@@ -1,0 +1,7 @@
+names of the result: local_power exp_rejections disj_power conj_power custom_power 
+?calc_power_pvals on a single measure:
+custom_power: A list of user-defined power functions. Alternatively, a
+          single function or ‘multigrain_trial_success’ object can be
+          provided. There are two ways to specify this:
+
+EXPECTED: the help says that a single measure is reported as `custom_power`

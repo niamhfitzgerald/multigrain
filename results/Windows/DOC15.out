@@ -1,0 +1,5 @@
+line 231 links to trial_success.html             page exists: TRUE
+line 357 links to articles/graph_constraint.html page exists: FALSE
+line 610 links to graph_constraint.html          page exists: TRUE
+chunk headers with two labels: ```{r plot, my-plot, fig.width=8, fig.height=4.5, out.width='100%'} 
+EXPECTED: every link resolves, and no chunk header has two labels

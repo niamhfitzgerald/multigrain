@@ -1,0 +1,6 @@
+trial_success(r1 + 2 * r2) under options(scipen = -5): Error 1 occurred building shared library. 
+compiler output printed to the console: 12 lines
+generated C++ lines the compiler rejects:
+  13 |         total += (double(x(i, 0e+00)) + 2e+00.0 * double(x(i, 1e+00)));
+  28 | RcppExport SEXP sourceCpp_1e+00_powerFunc(SEXP xSEXP) {
+EXPECTED: the gain is built; `scipen` only controls how R prints numbers

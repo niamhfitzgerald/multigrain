@@ -1,0 +1,5 @@
+article, line 54: 3. by supplying the number of hypotheses (`m`).
+arguments of graph_constraint_free(): num_hyp names 
+graph_constraint_free(m = 3): unused argument (m = 3) 
+graph_constraint_free(num_hyp = 3): a constraint on 3 hypotheses
+EXPECTED: the article names the argument `num_hyp`

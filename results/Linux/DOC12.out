@@ -1,0 +1,4 @@
+error message:
+`&&` (AND) only allowed between booleans. 
+mentions parentheses: FALSE 
+EXPECTED: a message that says how R grouped the expression and where to put parentheses

@@ -1,0 +1,4 @@
+gain libraries loaded, before and after 2 gains were built and discarded: 0 2 
+left in tempdir(): 12 files, 4.4 MB
+limit on loaded libraries (R_MAX_NUM_DLLS): not set, so R's default of 614 at most 
+EXPECTED: the library of a discarded gain is released, or the help states the limit

@@ -1,0 +1,3 @@
+600 terms as one flat sum      : built 
+600 terms in 30 groups of 20   : built; value with every hypothesis rejected 300  (correct: 300)
+EXPECTED: the flat sum is built too, or the error says to group the terms

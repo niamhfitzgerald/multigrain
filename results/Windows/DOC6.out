@@ -1,0 +1,4 @@
+roxygen-style links in the article: 1 
+  line 82: [`!!`][rlang::injection-operator] operator:
+reference definitions in the article: 0 
+EXPECTED: no such link; a Markdown link to the rlang page is rendered as <a href=...>

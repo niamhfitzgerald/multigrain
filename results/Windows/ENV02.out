@@ -1,0 +1,3 @@
+Error in parallel::mclapply(1:8, function(k) { : 
+  'mc.cores' > 1 is not supported on Windows
+Execution halted

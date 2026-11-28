@@ -1,0 +1,8 @@
+?is_graph_valid says:
+sum_to_one_constraint: A logical indicating whether to allow graphs
+          where both the transition matrix rows are not constrained to
+          sum-to-one, for example in a fixed sequence. Defaults to
+          ‘TRUE’.
+fixed sequence, sum_to_one_constraint = TRUE (the default): FALSE 
+fixed sequence, sum_to_one_constraint = FALSE:              TRUE 
+EXPECTED: text saying that TRUE requires every row to sum to 1 and FALSE allows less

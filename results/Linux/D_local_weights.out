@@ -1,0 +1,5 @@
+There were 23 warnings (use warnings() to see them)
+3 weights with a 2 x 2 matrix: no error 
+rows that differ from the 3 x 3 call: 6 of 7 
+child process with zero hypotheses: exit status 139 (139 = segmentation fault)
+EXPECTED: an R error from both calls

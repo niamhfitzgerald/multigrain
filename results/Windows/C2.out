@@ -1,0 +1,9 @@
+transform_pvalues_gsd() with sfLDOF says:
+ Spending function for hypothesis 1 is not well ordered.
+✖ Its nominal boundary at analysis 2 decreases as the allocated level
+  increases.
+ℹ The group sequential graphical procedure is not valid for such a spending
+  function. 
+
+gsBound1() at a level of 5e-12 : error flag 1 , final nominal boundary 8.49e-11 
+EXPECTED: an error that names gsBound1() and the two information fractions, or a transform (sfLDOF is well ordered)

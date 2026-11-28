@@ -1,0 +1,4 @@
+hyp_weight = c(1, 0):   0.89 0.704 
+hyp_weight = c(1L, 0L): `hyp_weight` must be a double, not an integer vector. 
+is_graph_valid(c(1L, 0L), G): TRUE 
+EXPECTED: the same local power from both calls

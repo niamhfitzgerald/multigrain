@@ -1,0 +1,4 @@
+multigrain_verbosity() returns: info 
+messages printed by trial_success(r1 + r2): 1 
+  first: ✔ Trial success function compiled and sourced successfully. 
+EXPECTED: "silent" and 0 messages, or a warning that the option was renamed to multigrain.verbosity

@@ -1,0 +1,6 @@
+hypotheses the object says it covers: 2 
+generated C++:         total += (double(x(i, -1)) + double(x(i, 0)) + double(x(i, 1))); // Apply user-defined function on each row 
+value of r0 + r1 + r2: 1.5 
+plausible (between 1.5 and 2.5): TRUE 
+child process with d(t0): exit status 139 (139 = segmentation fault)
+EXPECTED: an error from both constructors, since hypotheses are numbered from 1

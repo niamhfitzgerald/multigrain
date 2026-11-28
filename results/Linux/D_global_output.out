@@ -1,0 +1,3 @@
+class: ga   has its `call` slot: FALSE 
+print(res$global_output): no slot of name "call" for this object of class "ga" 
+EXPECTED: a valid `ga` object that prints

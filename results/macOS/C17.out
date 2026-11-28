@@ -1,0 +1,5 @@
+seconds until the constructor says anything: 32.1 
+it is a warning of 688975 characters, beginning:
+  Missing indices in the sequence. Expected every index from 1 to 100001, but
+missing 1, 3,  
+EXPECTED: an immediate error for an index no design can have

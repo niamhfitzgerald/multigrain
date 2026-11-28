@@ -1,0 +1,4 @@
+e = 1e-06 : graph valid: TRUE  H3 rejected at p = 0.012: TRUE  at p = 0.013: FALSE 
+e = 1.2e-16 : graph valid: TRUE  H3 rejected at p = 0.012: TRUE  at p = 0.013: TRUE 
+e = 1e-300 : graph valid: TRUE  H3 rejected at p = 0.012: FALSE  at p = 0.013: FALSE 
+EXPECTED: TRUE at p = 0.012 and FALSE at p = 0.013 for every e, or a warning that the edge is too small

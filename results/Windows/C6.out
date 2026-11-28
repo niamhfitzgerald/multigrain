@@ -1,0 +1,3 @@
+transform_pvalues_gsd() says:
+ argument "param" is missing, with no default 
+EXPECTED: an error that names hypothesis 3 and says that its spending function failed

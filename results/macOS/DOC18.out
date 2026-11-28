@@ -1,0 +1,10 @@
+README links Getting Started as: full walk-through of the asthma example above 
+
+README nominal powers:       power_nominal <- c(0.95, 0.90, 0.85, 0.80)
+article nominal powers:      power_vector <- c(0.97, 0.91, 0.86, 0.83)
+README nsim:                 nsim = 1e5
+article nsim:                nsim = 1e6 # Increase for greater precision
+README success measure:      0.25 * (2 * (r1 || r2) + r1 * r3 + r2 * r4)
+article success measure:     0.25 * (2 * (r1 && r2) + r1 * r3 + r2 * r4)
+README correlation of H1 and H3: 0.4   article: 0.8 
+EXPECTED: the same inputs in both, or no claim that one walks through the other

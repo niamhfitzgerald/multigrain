@@ -1,0 +1,3 @@
+one graph, not wrapped in a list: $ operator is invalid for atomic vectors 
+weights NA 1 1: accepted, and the optimisation ran without a message 
+EXPECTED: 1 accepted (or an error that shows the list shape); 2 an error naming start_graph[[1]]$hyp_weight

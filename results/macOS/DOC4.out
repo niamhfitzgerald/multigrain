@@ -1,0 +1,4 @@
+roxygen source: #' \eqn{m = 4} hypotheses each at 60\% power returns approximately 2.4, not 
+help file     : \eqn{m = 4} hypotheses each at 60\\% power returns approximately 2.4, not 
+rendered help : hypotheses each at 60\ 0.6. This is m times average power. 
+EXPECTED: ... hypotheses each at 60% power returns approximately 2.4, not 0.6.

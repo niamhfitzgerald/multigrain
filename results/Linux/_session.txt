@@ -1,0 +1,24 @@
+─ Session info ───────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.6.2 (2026-10-29)
+ os       Ubuntu 26.04.1 LTS
+ system   x86_64, linux-gnu
+ ui       X11
+ language (EN)
+ collate  en_US.UTF-8
+ ctype    en_US.UTF-8
+ tz       UTC
+ date     2026-11-28
+ pandoc   3.7.0.2 @ /usr/bin/pandoc
+ quarto   1.11.9 @ /usr/local/bin/quarto
+
+─ Packages ───────────────────────────────────────────────────────────────────
+ package     * version date (UTC) lib source
+ cli           3.6.6   2026-04-09 [1] RSPM
+ sessioninfo   1.2.4   2026-06-04 [1] any (@1.2.4)
+
+ [1] /home/runner/work/_temp/Library
+ [2] /opt/R/4.6.2/lib/R/site-library
+ [3] /opt/R/4.6.2/lib/R/library
+
+──────────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,7 @@
+help page says: Both 'plot()' and 'autoplot()' methods require an optional dependency, ggplot2. 
+ggplot2 under Imports in DESCRIPTION  : TRUE 
+imported from ggplot2 by the NAMESPACE: autoplot 
+the autoplot method calls ggplot2::     : TRUE 
+autoplot() without library(ggplot2)   : could not find function "autoplot" 
+EXPECTED: the help does not call a hard dependency optional, and says that
+          autoplot() needs library(ggplot2)

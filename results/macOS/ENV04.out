@@ -1,0 +1,4 @@
+set.seed(1): weights 0.5916 0.4084 0.0000  gain 0.924067  .Random.seed changed
+set.seed(2): weights 0.5765 0.4235 0.0000  gain 0.924133  .Random.seed changed
+set.seed(3): weights 0.6121 0.3879 0.0000  gain 0.922700  .Random.seed changed
+EXPECTED: three identical lines, and .Random.seed unchanged

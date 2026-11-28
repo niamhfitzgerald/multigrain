@@ -1,0 +1,4 @@
+no fixed element: 0.1818182 0.2727273 0.5454545 
+fixed_idx = 7L:   missing value where TRUE/FALSE needed 
+fixed_idx = -1L:  0.01818182 0.02727273 0.9545455 
+EXPECTED: an error naming `fixed_idx` in both cases: positions run from 1 to 3

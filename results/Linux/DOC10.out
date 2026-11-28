@@ -1,0 +1,5 @@
+✔ Trial success function compiled and sourced successfully.
+average_power in the help example: 2.28894 
+expected number of rejections:     2.28894 
+mean of the three local powers:    0.76298 
+EXPECTED: average_power equal to the mean of the local powers, a number between 0 and 1

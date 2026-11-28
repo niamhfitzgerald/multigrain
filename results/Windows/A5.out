@@ -1,0 +1,5 @@
+spend of 0.025 at t = 1, the only point the package checks: 0.025 
+cumulative spend of 0.025 at the two analyses: 0.0125 0.03 
+nominal boundaries at the full level: 0.0125 0.02159 
+type I error at one-sided alpha 0.025: 0.029855 
+EXPECTED: an error, since the function spends 0.030 of a level of 0.025; never a type I error above 0.025

@@ -1,0 +1,4 @@
+trial_success(100000 * r1 + r2): Error 1 occurred building shared library. 
+  generated C++: total += (1e+05.0 * double(x(i, 0)) + double(x(i, 1))) 
+trial_success(r1 + !!penalty * r2), penalty = -0.5: subscript out of bounds 
+EXPECTED: both gains are built

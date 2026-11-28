@@ -1,0 +1,5 @@
+simulate_pvalues(nsim = 0) says: non-conformable arguments 
+Warning message:
+In stats::qnorm(1 - power) : NaNs produced
+NaN in each column of the simulated p-values: 0 2000 0 
+EXPECTED: an error that names nsim, and an error that names the second element of power_nominal

@@ -1,0 +1,4 @@
+lines using %||%: 208 
+R version: 4.6.2   %||% in base R: TRUE 
+rlang or a local definition loaded by the script: FALSE 
+EXPECTED: the script defines %||% or calls rlang::`%||%`, so it runs on every R the package supports (R >= 4.1)

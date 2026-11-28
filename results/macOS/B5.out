@@ -1,0 +1,5 @@
+abs(r1 - 0.5) + r2 on the four rejection patterns
+  compiled gain: 1 
+  plain R      : 1 
+system() in a string objective ran 4 times for 4 simulated trials
+EXPECTED: both strings refused, as the same text typed as an expression is

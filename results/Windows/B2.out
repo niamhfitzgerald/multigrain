@@ -1,0 +1,4 @@
+solution taken from the global search
+constraint on G[1, 4]: 1e-04 
+returned G[1, 4]     : 0.001 
+EXPECTED: returned G[1, 4] equal to the fixed value 1e-04

@@ -1,0 +1,7 @@
+trial 1, H1 (two analyses), repeated p-values: 1 1 
+trial 1, H2 (one analysis), repeated p-values: 1 NA 
+calc_power_pvals_gsd() on that object says:
+ The transformed p-value array contains NA.
+✖ The kernel would treat these as never rejectable.
+ℹ `transform_pvalues_gsd()` never emits NA; check how `pvals` was built. 
+EXPECTED: 1 1 for both hypotheses (a missing p-value cannot reject) and no error

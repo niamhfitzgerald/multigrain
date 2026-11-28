@@ -1,0 +1,10 @@
+in graph_shortcut_gsd(), the serial group sequential kernel:
+    const int N  = pvals.nrow(); 
+    for (int set = 0; set < N; ++set) { 
+    cur_p[i] = p_ptr[set + (offset + i) * N]; 
+    h_ptr[set + i * N]   = 1;       // TRUE in R's logical representation 
+the fixed-sample kernel, for comparison (64 bits since the fast shortcut):
+    const std::size_t set, SequentialScratch& s) { 
+offset of the last p-value:       2,199,999,999 
+the same sum in a 32-bit integer: -2,094,967,297 
+EXPECTED: `N` and `set` declared as R_xlen_t (64 bits), so that the offset cannot overflow

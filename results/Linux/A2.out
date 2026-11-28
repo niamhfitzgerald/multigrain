@@ -1,0 +1,5 @@
+There were 50 or more warnings (use warnings() to see the first 50)
+value of r1 + r2 + r3 + r4 on 3 hypotheses: 501,714,505 
+possible (between 0 and 4): FALSE 
+child process with r1 + r99 on 2 hypotheses: exit status 139 (139 = segmentation fault)
+EXPECTED: an error from calc_power_pvals(), since the gain refers to a hypothesis the p-values do not have

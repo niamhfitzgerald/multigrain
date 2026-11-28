@@ -1,0 +1,5 @@
+hypotheses in the bundled example graph: 4 
+plot(graph_optimal_example, root = c(1, 2)): works, class ggraph 
+plot(graph_optimal_example, root = 7): Invalid vertex ID. Invalid vertex ID
+Source: layout/reingold_tilford.c:858 
+EXPECTED: an error saying that `root` must lie between 1 and 4

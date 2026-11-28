@@ -1,0 +1,4 @@
+graph_constraint(4 weights, 3 x 3 matrix): length of 'dimnames' [1] not equal to array extent 
+graph_optimise(4 hypotheses, constraint for 3): G must be an m x m matrix matching ncol(pvals). 
+graph_optimise_gsd(4 hypotheses, constraint for 3): `graph_constraint` and `pvals` disagree on the number of hypotheses. ✖ `graph_constraint` describes m = 3 hypotheses, but the p-values hold m = 4. 
+EXPECTED: errors from the package that name both sizes in 1 and 2, as in 3

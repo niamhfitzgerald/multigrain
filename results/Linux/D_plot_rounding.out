@@ -1,0 +1,4 @@
+label drawn on the edge H1 -> H2 (value 0.001): 0 
+label drawn on the edge H1 -> H3 (value 0.999): 1 
+labels drawn in the nodes H1 (0.004) and H2 (0.996): H1 w: 0 | H2 w: 1 
+EXPECTED: labels that tell 0.001 from 0 and 0.999 from 1, for example <0.01 and >0.99

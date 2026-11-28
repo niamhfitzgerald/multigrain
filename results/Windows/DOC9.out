@@ -1,0 +1,7 @@
+lines of dev/vignettes/opt-sample-size.Rmd that mention optimize_N: 7 
+optimize_N or optimise_N in the package: FALSE 
+NEWS.md:  
+the vignette reads: optN_result <- readRDS("./data/optN_result.rds") ; file present next to it: FALSE 
+published articles that use vignettes/articles/data/optN_result.rds: 0 
+class of that stored object: graph_optimal ; lines printed by print(): 1322 
+EXPECTED: no vignette and no data file for a removed function, or a vignette that runs

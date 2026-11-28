@@ -1,0 +1,2 @@
+labels stored: "list(gsDesign::sfLDOF, gsDesign::sfLDPocock)[[1]]", "list(gsDesign::sfLDOF, gsDesign::sfLDPocock)[[2]]" 
+EXPECTED: "gsDesign::sfLDOF", "gsDesign::sfLDPocock"

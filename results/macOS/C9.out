@@ -1,0 +1,5 @@
+graph_constraint(): accepted
+graph_optimise(): ran, gain 2.268 
+stopped with: `vertices` contains duplicated vertex names 
+names = "auto": `names` must have 3 elements. It has 1. 
+EXPECTED: the repeated name refused by graph_constraint(); "auto" accepted as H1 H2 H3

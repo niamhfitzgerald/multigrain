@@ -1,0 +1,4 @@
+gain of the default start graph on all rows: 1.6652 
+gain of the returned graph on all rows     : 1.65275 
+returned weights: 0.515 0.279 0.206  source: local 
+EXPECTED: a returned gain of at least 1.6652 

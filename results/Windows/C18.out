@@ -1,0 +1,7 @@
+<multigrain_trial_success_gsd/multigrain_trial_success>
+r1 + r2
+Analyses (K): 2
+Discount table d(t): 1.0, 0.8
+gain, both rejected at analysis 1: 2 
+gain, both rejected at analysis 2: 2  (1.6 if the table were applied)
+EXPECTED: a warning that discount table `d` is not used in the objective

@@ -1,0 +1,6 @@
+article text : - Success for rejecting at least one of the two primary dose-control comparisons $H_1$ or $H_2$ (but no extra credit for rejecting both) 
+article code : 0.25 * (2 * (r1 && r2) + r1 * r3 + r2 * r4) 
+score of that trial, measure as coded     : 0.25 
+score of that trial, measure as described : 0.75 
+measure behind the results on the page    : 0.25 * (2 * (r1 && r2) + r1 * r3 + r2 * r4) 
+EXPECTED: text, formula, code and stored results use one measure (0.75 for this trial if it is 'at least one')

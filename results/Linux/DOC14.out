@@ -1,0 +1,3 @@
+con$hyp_constraint <- c(NA, NA, NA): weights now NA NA NA 
+con$tolerance <- 1e-6: object 'output' not found 
+EXPECTED: an error saying that only hyp_constraint and trans_constraint can be replaced

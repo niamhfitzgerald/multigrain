@@ -1,0 +1,14 @@
+fields, article object : hyp_weight trans_matrix constraints trial_success power opt_settings nloptr_output solution x0 global_opt_power local_opt_power GA_output 
+fields, current object : hyp_weight trans_matrix constraints trial_success power solution global_search control global_output local_output start_graph 
+power,  article object : LocalPower ExpRejections PowAtlst1 RejectAll trial_success 
+power,  current object : local_power exp_rejections disj_power conj_power trial_success 
+class of the gain      : trial_success (current: multigrain_trial_success )
+solution source        : nlopt (current: local )
+graph_optimal_get_control() is NULL: TRUE 
+
+Power metrics:
+
+Solution source:
+nlopt
+EXPECTED: the four power lines under 'Power metrics', the gain, the constraints and a control object,
+          as summary(graph_optimal_example) and graph_optimal_get_control(graph_optimal_example) give

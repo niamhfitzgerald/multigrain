@@ -1,0 +1,3 @@
+control_local(max_eval = 10): no error, no warning; evaluations used: 105 
+control_local(maxeval = 0): no error, no warning; evaluations used: 105 
+EXPECTED: an error for the unknown name `max_eval`, and for a `maxeval` below 1

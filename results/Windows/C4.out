@@ -1,0 +1,5 @@
+grid_size    2: exact type I error 0.005319 = 1.064 x the level
+grid_size    8: exact type I error 0.005089 = 1.018 x the level
+grid_size   64: exact type I error 0.005001 = 1.000 x the level
+grid_size 1024: exact type I error 0.005000 = 1.000 x the level
+EXPECTED: a grid_size that puts the type I error above the level is refused

@@ -1,0 +1,4 @@
+chosen value of the shared parameter: -0.5 
+labels: sfHSD(param = -0.5) | sfHSD(param = -1.5) 
+  H2: sfHSD(param = -1.5)   [fixed at -1.5: one look at full information]
+EXPECTED: H2 labelled as having no spending choice (any value), not with the start value -1.5

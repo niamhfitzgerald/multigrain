@@ -1,0 +1,4 @@
+trial_success_gsd(r1 + (-!!penalty) * r2): Error 1 occurred building shared library. 
+generated C++: total += (double(t(i, 0) > 0) + --0.5 * double(t(i, 1) > 0)) 
+compiler: error: lvalue required as decrement operand 
+EXPECTED: built, with value 1.5 when both hypotheses are rejected

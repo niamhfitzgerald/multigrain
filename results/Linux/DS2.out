@@ -1,0 +1,11 @@
+simulate_pvalues(alpha = 0):                       values from 0 to 0
+simulate_pvalues(alpha = 1):                       values from 1 to 1
+simulate_pvalues_gsd(alpha = 0):                   values from 0 to 0
+simulate_pvalues_gsd(alpha = 1):                   values from 1 to 1
+transform_pvalues_gsd(alpha = 0), sfLDOF:          error: alpha not on interval (0, Inf)
+transform_pvalues_gsd(alpha = 1), sfLDOF:          error: probhi not on interval [0, 1)
+transform_pvalues_gsd(alpha = 0), a * pmin(t, 1):  error: 'to' must be a finite number
+transform_pvalues_gsd(alpha = 1), a * pmin(t, 1):  values from 4.66213e-08 to 0.845137
+calc_ncp(0.9, alpha = 0):                          values from Inf to Inf
+calc_ncp(0.9, alpha = 1):                          values from -Inf to -Inf
+EXPECTED: an error from multigrain naming alpha, which must be greater than 0 and less than 1

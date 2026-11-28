@@ -1,0 +1,3 @@
+sum_to_one_constraint = NA:             missing value where TRUE/FALSE needed 
+sum_to_one_constraint = c(TRUE, FALSE): the condition has length > 1 
+EXPECTED: an error saying that `sum_to_one_constraint` must be TRUE or FALSE

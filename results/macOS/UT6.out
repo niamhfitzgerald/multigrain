@@ -1,0 +1,3 @@
+the record suggests it at line 727 
+transform_pvalues_gsd(spending = <that function>): input timing of interim analyses must be increasing strictly between 0 and 1 
+EXPECTED: the suggested function is accepted, or the record gives one that is

@@ -1,0 +1,6 @@
+There were 23 warnings (use warnings() to see them)
+3 weights with a 2 x 2 matrix: no error 
+rows that differ from the 3 x 3 call: 6 of 7 
+sh: line 1: 15058 Segmentation fault: 11  '/Library/Frameworks/R.framework/Resources/bin/Rscript' -e 'multigrain:::calc_local_weights(numeric(0), matrix(0, 0, 0))' > /dev/null 2> /dev/null
+child process with zero hypotheses: exit status 139 (139 = segmentation fault)
+EXPECTED: an R error from both calls

@@ -1,0 +1,7 @@
+built under options(OutDec = ",")
+  objective stored in the object: (r1 || r2) + 0.5 * r3 
+  compiled C++: total += (std_min(double(1), double(x(i, 0)) + double(x(i, 1))) + 0,5.0 * double(x(i, 2))) 
+  value when all three are rejected: 5   (correct: 1.5)
+built from a string under LC_NUMERIC = de_DE.UTF-8 
+  value when all three are rejected: 5   (correct: 1.5)
+EXPECTED: 1.5 from every gain, whatever the session prints

@@ -1,0 +1,6 @@
+sfLDOF cumulative spend of 0.025 at the three analyses: 0 0.001525323 0.025 
+transform_pvalues_gsd() stops with:
+ The boundary table cannot be inverted.
+✖ Fewer than two distinct positive boundaries were found.
+ℹ Try a larger `grid_size` or a later information fraction. 
+EXPECTED: repeated p-values of 1 at analysis 1 (it cannot reject); analyses 2 and 3 transformed

@@ -1,0 +1,6 @@
+gain (t1 == 1) + 0:          `custom_power$g` and `pvals` disagree on the number of hypotheses.
+✖ The trial success function is defined over m = 1, but the p-values hold m =
+  2. 
+gain (t1 == 1) + 0 * r2:     0.15 
+local power of H1, analysis 1: 0.15 
+EXPECTED: the same number from all three lines

@@ -1,0 +1,5 @@
+get-started.Rmd:84: Consider a two-arm parallel confirmatory clinical trial to compare a high and low dose of
+get-started.Rmd:162: [`simulate_pvalues()`] performs this conversion internally, simulates $\boldsymbol{Z}\sim\
+get-started.Rmd:332: it means means the corresponding hypothesis or transition weight is fixed
+graph_constraint.qmd:244: Let's look at an example. If we rely on the default `graph_constraint()` `tolerance` the o
+EXPECTED: "a three-arm parallel confirmatory clinical trial", "means", "even though", and no stray brackets

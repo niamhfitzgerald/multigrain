@@ -1,0 +1,4 @@
+trial_success(!!w["pfs"] * r1 + !!w["os"] * r2): Error 1 occurred building shared library. 
+generated C++: total += (c(pfs = 0.4) * double(x(i, 0)) + c(os = 0.6) * double(x(i, 1))) 
+lines of compiler output printed to the console: 15 
+EXPECTED: built, with value 1 when both hypotheses are rejected

@@ -1,0 +1,15 @@
+cores on this machine: 3 
+num_threads = 65536: child exit status 0 
+sh: line 10: 10877 Abort trap: 6           '/Library/Frameworks/R.framework/Resources/bin/Rscript' -e 'library(multigrain)
+set.seed(1)
+pvals <- simulate_pvalues(c(0.9, 0.8, 0.7), nsim = 500)
+ctrl <- multigrain_control() |>
+    control_global(maxiter = 2, run = 2, popSize = 10) |>
+    control_local(maxeval = 10)
+res <- graph_optimise(pvals, graph_constraint_free(3),
+                      trial_success(r1 + r2 + r3, verbose = "silent"),
+                      num_threads = 65537, control = ctrl, verbose = "silent")
+cat("finished
+")' > /dev/null 2> /dev/null
+num_threads = 65537: child exit status 134 (139 = segmentation fault)
+EXPECTED: exit status 0 for both, with the request capped at the number of cores, or an R error

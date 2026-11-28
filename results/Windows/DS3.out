@@ -1,0 +1,12 @@
+calc_power_pvals_gsd(), gain: NaN 
+graph_optimise_gsd():
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: no non-missing arguments to max; returning -Inf 
+  error: missing value where TRUE/FALSE needed 
+graph_optimise_gsd(global_search = FALSE):
+  error: objective in x0 returns NA 
+graph_optimise() with trial_success(r1 / (r1 + r2)):
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: no non-missing arguments to max; returning -Inf 
+  error: missing value where TRUE/FALSE needed 
+EXPECTED: an error from multigrain that the gain is not a number in some trials, for example when H1 is not rejected

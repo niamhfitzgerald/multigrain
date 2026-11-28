@@ -1,0 +1,3 @@
+default tolerance: 0.25 0.45 0.3 
+tolerance = -1:    Fixed elements sum to 0.55 which exceeds target (1). Cannot normalise: reduce fixed element values or increase target. 
+EXPECTED: an error saying that `tolerance` must be at least 0 (the help says "numeric >= 0")

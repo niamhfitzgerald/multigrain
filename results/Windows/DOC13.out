@@ -1,0 +1,7 @@
+R/trial_success.R: sourceCpp() called at line 314
+R/trial_success_gsd.R: sourceCpp() called at line 716
+DESCRIPTION, SystemRequirements: GNU make 
+README.md                 lines that mention a compiler or a toolchain: 0
+man/trial_success.Rd      lines that mention a compiler or a toolchain: 0
+man/trial_success_gsd.Rd  lines that mention a compiler or a toolchain: 0
+EXPECTED: the requirement stated in the help of both constructors

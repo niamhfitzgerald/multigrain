@@ -1,0 +1,2 @@
+control_global(fitness = function(x) 42): accepted; best value found by the global search: 42 
+EXPECTED: an error, since the objective is not a user option

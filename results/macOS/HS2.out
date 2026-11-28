@@ -1,0 +1,7 @@
+gain x 1    gamma* -1.5| within 5e-4 of the maximum on [-2, -1]; fixed-graph plateau [-1.5, -1]
+             5e-4 is 0.403 times the median standard error of the differences
+gain x 100  gamma* -1.5| within 5e-4 of the maximum on [-1.5, -1.5]; fixed-graph plateau [-1.5, -1.5]
+             5e-4 is 0.00403 times the median standard error of the differences
+gain x 0.01 gamma* -1.5| within 5e-4 of the maximum on [-4, 1]; fixed-graph plateau [-4, 1]
+             5e-4 is 36.9 times the median standard error of the differences
+EXPECTED: the same plateau at every scale, for example the run of values with diff <= 2 * se

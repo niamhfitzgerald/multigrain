@@ -1,0 +1,12 @@
+headings in the development section: ## New functionality ## Changes ## Minor improvements and bug fixes 
+calc_power_pvals_gsd     mentioned in the development section: TRUE
+graph_optimise_gsd       mentioned in the development section: TRUE
+graph_optimize_gsd       mentioned in the development section: FALSE
+resolve_pvalues_gsd      mentioned in the development section: TRUE
+simulate_pvalues_gsd     mentioned in the development section: FALSE
+stopping_rule_gsd        mentioned in the development section: TRUE
+transform_pvalues_gsd    mentioned in the development section: TRUE
+trial_success_gsd        mentioned in the development section: TRUE
+gsDesign in Imports of DESCRIPTION      : TRUE 
+gsDesign mentioned in the development section: FALSE 
+EXPECTED: a 'New functionality' heading that names all seven functions and the new dependency

@@ -1,0 +1,4 @@
+gain before saving  : 1.2748 
+gain after reloading: ERROR: NULL value passed as symbol address 
+C++ source still held by the reloaded object: 357 characters
+EXPECTED: the same value after reloading, or a message saying how to rebuild the gain

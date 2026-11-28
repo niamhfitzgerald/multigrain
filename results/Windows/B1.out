@@ -1,0 +1,7 @@
+gain of the suggested start graph: 1.62 
+gain of the default start graph  : 1.5505 
+search started at, with start_graph   : 0.333 0.333 0.5 0.5 0.5 
+search started at, without start_graph: 0.333 0.333 0.5 0.5 0.5 
+result with start_graph   : weights 0.66 0.327 0.013 gain 1.628 
+result without start_graph: weights 0.66 0.327 0.013 gain 1.628 
+EXPECTED: with start_graph the search starts at 0.6 0.35 0.8 0.7 0.9, the suggested graph
