@@ -22,6 +22,19 @@ graph_optimise(
   control = multigrain_control(),
   verbose = multigrain_verbosity()
 )
+
+graph_optimize(
+  pvals,
+  graph_constraint,
+  trial_success,
+  ...,
+  alpha = 0.025,
+  start_graph = list(list(hyp_weight = NULL, trans_matrix = NULL)),
+  global_search = TRUE,
+  num_threads = 1L,
+  control = multigrain_control(),
+  verbose = multigrain_verbosity()
+)
 ```
 
 ## Arguments
@@ -81,7 +94,7 @@ graph_optimise(
 
   An optional string controlling verbosity (`"detail"` \> `"info"` \>
   `"silent"`). Verbosity can also be set at package level with the
-  `multigrain_verbosity` option (see
+  `multigrain.verbosity` option (see
   [`multigrain_verbosity()`](https://gsk-biostatistics.github.io/multigrain/dev/reference/multigrain_verbosity.md)):
 
   - `"info"` (default): will only show milestones / informational
@@ -170,19 +183,19 @@ result <- graph_optimise(
   num_threads = 2
 )
 #> ℹ Running global optimization
-#> ✔ Running global optimization [20.3s]
+#> ✔ Running global optimization [15.8s]
 #> 
 #> ℹ Evaluating trial success of globally optimised graph
-#> ✔ Evaluating trial success of globally optimised graph [11ms]
+#> ✔ Evaluating trial success of globally optimised graph [12ms]
 #> 
 #> ℹ Running local optimization
-#> ✔ Running local optimization [69ms]
+#> ✔ Running local optimization [45ms]
 #> 
 #> ℹ Evaluating trial success of locally optimised graph
-#> ✔ Evaluating trial success of locally optimised graph [12ms]
+#> ✔ Evaluating trial success of locally optimised graph [11ms]
 #> 
 #> ℹ Pruning redundant weights and edges
-#> ✔ Pruning redundant weights and edges [16ms]
+#> ✔ Pruning redundant weights and edges [12ms]
 #> 
 #> ℹ Evaluating trial success of pruned graph
 #> ✔ Evaluating trial success of pruned graph [5ms]
