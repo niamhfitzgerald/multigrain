@@ -74,9 +74,21 @@ jobs:
         run: |
           set +e
           out="$GITHUB_WORKSPACE/results/${{ runner.os }}"
+          cat > "$GITHUB_WORKSPACE/run_tests.R" <<'RSCRIPT'
+          suppressMessages(library(testthat)); suppressMessages(library(multigrain))
+          res <- test_dir("tests/testthat", reporter = "silent", package = "multigrain", load_package = "installed", stop_on_failure = FALSE)
+          r <- as.data.frame(res)
+          cat("files", length(unique(r$file)), "| expectations", sum(r$nb), "| failed", sum(r$failed),
+              "| tests skipped", sum(r$skipped), "| tests with errors", sum(r$error), "\n")
+          for (t in res) for (e in t$results) {
+            if (inherits(e, c("expectation_failure", "expectation_error"))) {
+              cat("\n---", t$file, "|", t$test, "\n"); cat(conditionMessage(e), "\n")
+            }
+          }
+          RSCRIPT
           cd pkg
-          Rscript -e 'suppressMessages(library(testthat)); suppressMessages(library(multigrain)); r <- as.data.frame(test_dir("tests/testthat", reporter = "silent", package = "multigrain", load_package = "installed", stop_on_failure = FALSE)); cat("files", length(unique(r$file)), "| expectations", sum(r$nb), "| failed", sum(r$failed), "| tests skipped", sum(r$skipped), "| tests with errors", sum(r$error), "\n"); bad <- r[r$failed > 0 | r$error, c("file", "test")]; if (nrow(bad)) print(bad, row.names = FALSE)' > "$out/_tests.txt" 2>&1 || true
-          Rscript -e 'sessioninfo::session_info()' > "$out/_session.txt" 2>&1 || true
+          Rscript "$GITHUB_WORKSPACE/run_tests.R" > "$out/_tests.txt" 2>&1
+          Rscript -e "sessioninfo::session_info()" > "$out/_session.txt" 2>&1
 
       - uses: actions/upload-artifact@v4
         if: always()
