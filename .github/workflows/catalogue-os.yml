@@ -57,8 +57,9 @@ jobs:
       - name: Run the catalogue scripts
         shell: bash
         run: |
+          set +e  # a script that stops with an error is a result, not a failure of the run
           out="$GITHUB_WORKSPACE/results/${{ runner.os }}"
-          mkdir -p "$out"
+          rm -rf "$out"; mkdir -p "$out"
           cd pkg
           for f in ../cat/dev/review/stress_test/reprex/*.R; do
             s=$(basename "$f" .R)
@@ -71,6 +72,7 @@ jobs:
       - name: Run the test suite
         shell: bash
         run: |
+          set +e
           out="$GITHUB_WORKSPACE/results/${{ runner.os }}"
           cd pkg
           Rscript -e 'suppressMessages(library(testthat)); suppressMessages(library(multigrain)); r <- as.data.frame(test_dir("tests/testthat", reporter = "silent", package = "multigrain", load_package = "installed", stop_on_failure = FALSE)); cat("files", length(unique(r$file)), "| expectations", sum(r$nb), "| failed", sum(r$failed), "| tests skipped", sum(r$skipped), "| tests with errors", sum(r$error), "\n"); bad <- r[r$failed > 0 | r$error, c("file", "test")]; if (nrow(bad)) print(bad, row.names = FALSE)' > "$out/_tests.txt" 2>&1 || true
@@ -98,7 +100,7 @@ jobs:
       - name: Commit the outputs
         shell: bash
         run: |
-          for d in results/results-*; do mv "$d" "results/${d#results/results-}"; done
+          for d in results/results-*; do os="${d#results/results-}"; rm -rf "results/$os"; mv "$d" "results/$os"; done
           git config user.name "Niamh Fitzgerald"
           git config user.email "niamhfitzgerald@btinternet.com"
           git add results
