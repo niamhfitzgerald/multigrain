@@ -2,8 +2,8 @@ hypotheses the object says it covers: 2
 generated C++:         total += (double(x(i, -1)) + double(x(i, 0)) + double(x(i, 1))); // Apply user-defined function on each row 
 value of r0 + r1 + r2: 1.5 
 plausible (between 1.5 and 2.5): TRUE 
-sh: line 2:  9668 Bus error: 10           '/Library/Frameworks/R.framework/Resources/bin/Rscript' -e 'library(multigrain)
+sh: line 2:  8125 Segmentation fault: 11  '/Library/Frameworks/R.framework/Resources/bin/Rscript' -e 'library(multigrain)
 g <- trial_success_gsd(d(t0) + d(t1) + d(t2), d = c(1, 0.8), verbose = "silent")
 g$func(matrix(1L, 100000, 2))' > /dev/null 2> /dev/null
-child process with d(t0): exit status 138 (139 = segmentation fault)
+child process with d(t0): exit status 139 (139 = segmentation fault)
 EXPECTED: an error from both constructors, since hypotheses are numbered from 1

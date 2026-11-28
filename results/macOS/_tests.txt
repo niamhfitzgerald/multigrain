@@ -30,6 +30,17 @@ Starting 1 test process.
 > test-optimisation_gsd.R: r = 4, delta = 0.75: optimised w_PFS = 0.5804 (reference 0.5860)
 > test-optimisation_gsd.R: r = 8, delta = 0.50: optimised w_PFS = 0.5711 (reference 0.4685)
 files 49 | expectations 3867 | failed 2 | tests skipped 17 | tests with errors 0 
-                     file                                            test
-    test-calc_power_gsd.R a plain function receives the decision-time row
- test-trial_success_gsd.R              unary minus compiles and evaluates
+
+--- test-calc_power_gsd.R | a plain function receives the decision-time row 
+Expected `out$early` to be identical to `mean(res$time[, 1L] == 1L)`.
+Differences:
+  `actual`: 0.12600000000000011
+`expected`: 0.12600000000000000
+ 
+
+--- test-trial_success_gsd.R | unary minus compiles and evaluates 
+Expected `ts$func(tm)` to be identical to `mean(1 - (tm[, 1] > 0))`.
+Differences:
+  `actual`: 0.333333333333333315
+`expected`: 0.333333333333333370
+ 

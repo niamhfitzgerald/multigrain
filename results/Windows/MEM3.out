@@ -1,8 +1,8 @@
-one uninterrupted call takes 3.1 s
+one uninterrupted call takes 3.5 s
 [1] 127
 Warning message:
 In system(sprintf("(sleep 0.5; kill -INT %d) &", Sys.getpid())) :
   '(sleep' not found
-interrupt sent at 0.5 s, acted on at 5.1 s
+interrupt sent at 0.5 s, acted on at 5.5 s
 the call ran to its end before the interrupt was seen: TRUE 
 EXPECTED: the call abandoned shortly after 0.5 s (FALSE in the line above)
